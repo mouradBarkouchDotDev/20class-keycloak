@@ -1,0 +1,24 @@
+version: '3.9'
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0.0
+    command: start
+    ports:
+      - "9082:8080"
+    restart: unless-stopped
+    environment:
+      KEYCLOAK_ADMIN: mourad_barkouch
+      KEYCLOAK_ADMIN_PASSWORD: Index===Trex
+
+      KC_DB: mysql
+      KC_DB_USERNAME: mouradbarkouch
+      KC_DB_PASSWORD: Index=0=Trex
+      KC_DB_URL: jdbc:mysql://auth-db1798.hstgr.io:3306/u705595972_keycloak_db
+
+      KC_FEATURES: token-exchange,admin-fine-grained-authz
+      KC_HOSTNAME: localhost
+    networks:
+      - keycloak-net
+
+networks:
+  keycloak-net:
